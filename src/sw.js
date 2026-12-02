@@ -12,7 +12,10 @@ const shellFiles = [
 const publicPage =
   /^\/(?:about|services(?:\/[a-z0-9-]+)?|gallery|our-events(?:\/[a-z0-9-]+)?|reviews|contact|privacy-policy|terms-and-conditions)?\/?$/;
 const isAsset = (url) =>
-  url.origin === self.location.origin && !url.search && url.pathname.startsWith("/assets/");
+  url.origin === self.location.origin &&
+  !url.search &&
+  url.pathname.startsWith("/assets/") &&
+  !url.pathname.endsWith(".mp3");
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(SHELL).then((cache) => cache.addAll(shellFiles)));
@@ -73,6 +76,8 @@ self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Let the host respond to range requests so Android browsers can seek and decode audio.
+  if (request.destination === "audio" || request.headers.has("Range")) return;
   if (request.mode === "navigate" && publicPage.test(url.pathname)) {
     event.respondWith(
       (async () => {

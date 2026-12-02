@@ -432,10 +432,12 @@ summary::-webkit-details-marker {
 }
 
 .intro-story {
+  min-height: 100vh;
   min-height: 100svh;
   background: #26191b;
 }
 .opening {
+  height: 100vh;
   height: 100svh;
   position: sticky;
   top: 0;
@@ -541,11 +543,11 @@ summary::-webkit-details-marker {
   background-repeat: no-repeat;
 }
 .opening-ceremony .ceremony-entrance > span {
-  background-size: 900% 100%;
+  background-size: 300% 300%;
 }
 .opening-ceremony .ceremony-groom > span {
   background-image: url("./assets/varmala-groom-gait.webp");
-  background-position-x: var(--groom-frame, 0%);
+  background-position: var(--groom-frame, 0% 0%);
 }
 .opening-ceremony .ceremony-groom {
   transform: translateX(
@@ -554,7 +556,7 @@ summary::-webkit-details-marker {
 }
 .opening-ceremony .ceremony-bride > span {
   background-image: url("./assets/varmala-bride-gait.webp");
-  background-position-x: var(--bride-frame, 0%);
+  background-position: var(--bride-frame, 0% 0%);
 }
 .opening-ceremony .ceremony-bride {
   height: calc(var(--pose-height) * 0.93);
@@ -577,7 +579,7 @@ summary::-webkit-details-marker {
   transform-origin: 50% 100%;
 }
 .opening-ceremony .ceremony-front > span {
-  background: url("./assets/varmala-couple-gait.webp") var(--front-frame, 0%) 0 / 1100% 100%
+  background: url("./assets/varmala-couple-gait.webp") var(--front-frame, 0% 0%) / 400% 300%
     no-repeat;
 }
 .opening-petals {
@@ -696,6 +698,7 @@ summary::-webkit-details-marker {
 }
 @media (prefers-reduced-motion: no-preference) {
   .intro-story[data-scroll-story] {
+    min-height: calc(100vh + var(--story-travel, 0px));
     min-height: calc(100svh + var(--story-travel, 0px));
   }
 }
@@ -1780,7 +1783,7 @@ summary::-webkit-details-marker {
   }
   .opening-ceremony .ceremony-front {
     visibility: visible;
-    --front-frame: 100%;
+    --front-frame: 66.666667% 100%;
   }
   .hero-scroll {
     display: none;

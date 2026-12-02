@@ -16,7 +16,10 @@ export function stepThroughBanner(
     const { start, end } = bounds();
     const position = window.scrollY;
     if (position < start - 1 || position > end + 1) return;
-    if ((direction < 0 && position <= start + 1) || (direction > 0 && position >= end - 1)) return;
+    if (direction < 0 && position <= start + 1) return;
+    // Advance into the page on the gesture after the final pose. This also
+    // releases touch sequences whose native scroll was already canceled.
+    if (direction > 0 && position >= end - 1) return end + distance;
     const beat = (position - start) / distance;
     const next = direction > 0 ? Math.floor(beat + 0.01) + 1 : Math.ceil(beat - 0.01) - 1;
     return Math.max(start, Math.min(end, start + next * distance));
@@ -37,12 +40,7 @@ export function stepThroughBanner(
       event.preventDefault();
       return;
     }
-    const direction = Math.sign(event.deltaY);
-    const { end } = bounds();
-    // Hand the next gesture to the page after the final pose, even if the
-    // browser still considers it part of a previously canceled wheel sequence.
-    const leaving = direction > 0 && Math.abs(window.scrollY - end) <= 1;
-    const stop = leaving ? end + distance : nextStop(direction);
+    const stop = nextStop(Math.sign(event.deltaY));
     if (stop === undefined) return;
     event.preventDefault();
     wheelHandled = true;

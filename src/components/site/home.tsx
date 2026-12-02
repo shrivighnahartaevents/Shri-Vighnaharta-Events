@@ -21,11 +21,14 @@ const ceremony = [
   { image: afterExchange, pose: "after-exchange" },
 ];
 
-const walkFrameCount = 8;
 const framesPerFoot = 4;
 const scrollPerBeat = 150;
 const entranceStart = 4;
 const forwardSteps = 3;
+
+function atlasPosition(frame: number, columns: number) {
+  return `${((frame % columns) / (columns - 1)) * 100}% ${Math.floor(frame / columns) * 50}%`;
+}
 
 // Heel positions measured against each transparent sprite tile.
 const groomFootprints = [[46], [46], [43], [33], [65], [48], [51], [32], [67]];
@@ -182,9 +185,9 @@ function Opening() {
         section.style.setProperty("--ambient", String(0.82 + venue * 0.18));
         section.style.setProperty("--zoom", String(1 + venue * 0.045));
         section.style.setProperty("--entrance", String(1 - entrance));
-        section.style.setProperty("--groom-frame", `${(groomFrame / walkFrameCount) * 100}%`);
-        section.style.setProperty("--bride-frame", `${(brideFrame / walkFrameCount) * 100}%`);
-        section.style.setProperty("--front-frame", `${frontFrame * 10}%`);
+        section.style.setProperty("--groom-frame", atlasPosition(groomFrame, 3));
+        section.style.setProperty("--bride-frame", atlasPosition(brideFrame, 3));
+        section.style.setProperty("--front-frame", atlasPosition(frontFrame, 4));
         section.style.setProperty("--forward-scale", String(1 + forward * 0.16));
         section.style.setProperty("--forward-drop", `${forward * 8}%`);
         section.style.setProperty("--venue-veil", String(1 - venue * 0.28));
