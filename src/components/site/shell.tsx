@@ -32,7 +32,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
         aria-label="Chat on WhatsApp"
         data-track="whatsapp_click"
       >
-        <MessageCircle aria-hidden="true" />
+        <span className="floating-whatsapp-logo" aria-hidden="true" />
       </a>
       <nav className="mobile-contact" aria-label="Quick contact">
         <a href={siteConfig.phoneHref} data-track="call_click">

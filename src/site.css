@@ -414,7 +414,7 @@ summary::-webkit-details-marker {
   bottom: 24px;
   display: grid;
   place-items: center;
-  background: #23473b;
+  background: #00c800;
   color: white;
   border: 1px solid #f9eed4a0;
   border-radius: 50%;
@@ -422,7 +422,13 @@ summary::-webkit-details-marker {
   transition: background 0.25s;
 }
 .floating-contact:hover {
-  background: #315f4e;
+  background: #00ad00;
+}
+.floating-whatsapp-logo {
+  width: 29px;
+  height: 29px;
+  background: white;
+  mask: url("./assets/whatsapp-logo.svg") center / contain no-repeat;
 }
 
 .intro-story {
