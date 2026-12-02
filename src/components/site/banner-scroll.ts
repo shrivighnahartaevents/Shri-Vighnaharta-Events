@@ -1,0 +1,87 @@
+const wheelGestureGap = 210;
+const swipeThreshold = 22;
+export const bannerStepDuration = 0.7;
+
+export function stepThroughBanner(
+  section: HTMLElement,
+  bounds: () => { start: number; end: number },
+  distance: number,
+) {
+  let lastWheel = -Infinity;
+  let wheelHandled = false;
+  let settleUntil = 0;
+  let swipe: { x: number; y: number; handled: boolean } | undefined;
+
+  function nextStop(direction: number) {
+    const { start, end } = bounds();
+    const position = window.scrollY;
+    if (position < start - 1 || position > end + 1) return;
+    if ((direction < 0 && position <= start + 1) || (direction > 0 && position >= end - 1)) return;
+    const beat = (position - start) / distance;
+    const next = direction > 0 ? Math.floor(beat + 0.01) + 1 : Math.ceil(beat - 0.01) - 1;
+    return Math.max(start, Math.min(end, start + next * distance));
+  }
+
+  function moveTo(stop: number) {
+    settleUntil = performance.now() + bannerStepDuration * 1000;
+    window.scrollTo({ top: stop, behavior: "instant" });
+  }
+
+  function onWheel(event: WheelEvent) {
+    if (event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (event.timeStamp - lastWheel >= wheelGestureGap) wheelHandled = false;
+    lastWheel = event.timeStamp;
+    if (!event.cancelable) return;
+    if (wheelHandled) {
+      event.preventDefault();
+      return;
+    }
+    const direction = Math.sign(event.deltaY);
+    const { end } = bounds();
+    // Hand the next gesture to the page after the final pose, even if the
+    // browser still considers it part of a previously canceled wheel sequence.
+    const leaving = direction > 0 && Math.abs(window.scrollY - end) <= 1;
+    const stop = leaving ? end + distance : nextStop(direction);
+    if (stop === undefined) return;
+    event.preventDefault();
+    wheelHandled = true;
+    if (performance.now() >= settleUntil) moveTo(stop);
+  }
+
+  function onTouchStart(event: TouchEvent) {
+    const point = event.touches.length === 1 ? event.touches[0] : undefined;
+    swipe = point ? { x: point.clientX, y: point.clientY, handled: false } : undefined;
+  }
+
+  function onTouchMove(event: TouchEvent) {
+    const point = event.touches.length === 1 ? event.touches[0] : undefined;
+    if (!point || !swipe || !event.cancelable) return;
+    const dy = swipe.y - point.clientY;
+    if (!swipe.handled && Math.abs(dy) <= Math.abs(swipe.x - point.clientX)) return;
+    const stop = nextStop(Math.sign(dy));
+    if (!swipe.handled && stop === undefined) return;
+    event.preventDefault();
+    if (!swipe.handled && stop !== undefined && Math.abs(dy) >= swipeThreshold) {
+      swipe.handled = true;
+      if (performance.now() >= settleUntil) moveTo(stop);
+    }
+  }
+
+  function endSwipe() {
+    swipe = undefined;
+  }
+
+  window.addEventListener("wheel", onWheel, { passive: false });
+  section.addEventListener("touchstart", onTouchStart, { passive: true });
+  section.addEventListener("touchmove", onTouchMove, { passive: false });
+  section.addEventListener("touchend", endSwipe);
+  section.addEventListener("touchcancel", endSwipe);
+  return () => {
+    window.removeEventListener("wheel", onWheel);
+    section.removeEventListener("touchstart", onTouchStart);
+    section.removeEventListener("touchmove", onTouchMove);
+    section.removeEventListener("touchend", endSwipe);
+    section.removeEventListener("touchcancel", endSwipe);
+  };
+}
