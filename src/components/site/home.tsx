@@ -26,6 +26,7 @@ const ceremony = [
 const framesPerFoot = 4;
 const scrollPerBeat = 150;
 const entranceStart = 4;
+const exchangeBeats = 6;
 const forwardSteps = 3;
 
 function atlasPosition(frame: number, columns: number) {
@@ -124,7 +125,6 @@ function Opening() {
       section.setAttribute("data-scroll-story", "");
       const phase = (value: number, from: number, to: number) =>
         gsap.utils.clamp(0, 1, (value - from) / (to - from));
-      const easeStep = gsap.parseEase("sine.inOut");
       const groomFigure = section.querySelector<HTMLElement>(".ceremony-groom");
       const brideFigure = section.querySelector<HTMLElement>(".ceremony-bride");
       const frontFigure = section.querySelector<HTMLElement>(".ceremony-front");
@@ -143,21 +143,16 @@ function Opening() {
         const figureHeight = groomFigure?.getBoundingClientRect().height || 400;
         stepCount = Math.max(3, Math.round(travel / (figureHeight * 0.16)));
         section.style.setProperty("--walk-distance", `${travel}px`);
-        totalBeats = entranceStart + stepCount + 6 + forwardSteps + 4;
+        totalBeats = entranceStart + stepCount + exchangeBeats + forwardSteps + 4;
         section.style.setProperty("--story-travel", `${totalBeats * scrollPerBeat}px`);
       };
       measureWalk();
-      const walkProgress = (beat: number, start: number, count: number) => {
-        const steps = gsap.utils.clamp(0, count, beat - start);
-        const step = Math.floor(steps);
-        return (step + easeStep(phase(steps - step, 0.04, 0.96))) / count;
-      };
       const reveal = (progress: number) => {
         // A snapped scroll position can resolve fractionally below its intended beat.
         const beat = Math.min(totalBeats, progress * totalBeats + 0.00001);
         const venue = phase(beat, 0, entranceStart);
-        const entrance = walkProgress(beat, entranceStart, stepCount);
         const exchangeStart = entranceStart + stepCount;
+        const entrance = phase(beat, entranceStart, exchangeStart);
         const exchangeBeat = Math.floor(beat - exchangeStart);
         const pose =
           beat < entranceStart
@@ -170,8 +165,8 @@ function Opening() {
           activePose = pose;
         }
 
-        const forwardStart = exchangeStart + 6;
-        const forward = walkProgress(beat, forwardStart, forwardSteps);
+        const forwardStart = exchangeStart + exchangeBeats;
+        const forward = phase(beat, forwardStart, forwardStart + forwardSteps);
         const finaleBeat = beat - (forwardStart + forwardSteps);
         const forwardFrame = walkFrame(beat, forwardStart, forwardSteps);
         const frontFrame =
@@ -195,7 +190,9 @@ function Opening() {
         section.style.setProperty("--venue-veil", String(1 - venue * 0.28));
       };
       const playhead = { progress: 0 };
+      let plannedWalk: { position: number; duration: number } | undefined;
       const seek = (progress: number) => {
+        plannedWalk = undefined;
         gsap.killTweensOf(playhead);
         playhead.progress = progress;
         reveal(progress);
@@ -206,21 +203,42 @@ function Opening() {
         end: "bottom bottom",
         onRefreshInit: measureWalk,
         onRefresh: ({ progress }) => seek(progress),
-        onUpdate: ({ progress }) => {
-          if (Math.abs(playhead.progress - progress) * totalBeats > 1.25) {
+        onUpdate: ({ progress, start, end }) => {
+          const position = start + (end - start) * progress;
+          const walk =
+            plannedWalk && Math.abs(plannedWalk.position - position) <= 1.5
+              ? plannedWalk
+              : undefined;
+          plannedWalk = undefined;
+          if (!walk && Math.abs(playhead.progress - progress) * totalBeats > 1.25) {
             seek(progress);
             return;
           }
           gsap.to(playhead, {
             progress,
-            duration: bannerStepDuration,
-            ease: "sine.inOut",
+            duration: walk?.duration ?? bannerStepDuration,
+            ease: walk ? "none" : "sine.inOut",
             overwrite: true,
             onUpdate: () => reveal(playhead.progress),
           });
         },
       });
-      const releaseScroll = stepThroughBanner(section, () => trigger, scrollPerBeat);
+      const releaseScroll = stepThroughBanner(
+        section,
+        () => trigger,
+        scrollPerBeat,
+        () => {
+          const exchangeStart = entranceStart + stepCount;
+          const forwardStart = exchangeStart + exchangeBeats;
+          return [
+            { start: entranceStart, end: exchangeStart },
+            { start: forwardStart, end: forwardStart + forwardSteps },
+          ];
+        },
+        (position, duration) => {
+          plannedWalk = { position, duration };
+        },
+      );
       seek(trigger.progress);
       cleanup = () => {
         releaseScroll();
