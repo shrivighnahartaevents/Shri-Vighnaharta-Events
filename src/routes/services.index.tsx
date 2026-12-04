@@ -7,7 +7,7 @@ export const Route = createFileRoute("/services/")({
   head: () =>
     pageHead(
       "Event Services",
-      "Explore wedding, corporate and family events, venue styling, car decoration, and varmala and bouquets.",
+      "Explore wedding, corporate and family events, venue and car styling, plus varmala, floral jewellery and bouquets.",
       "/services",
       imagery.decoration.src,
     ),

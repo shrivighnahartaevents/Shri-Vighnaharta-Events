@@ -41,7 +41,7 @@ export const siteConfig = {
 export const faq = [
   [
     "What types of events do you handle?",
-    "We offer wedding, corporate and family event styling, venue decoration, car decoration, and varmala and bouquets.",
+    "We offer wedding, corporate and family event styling, venue and car decoration, and floral design for varmala, jewellery and bouquets.",
   ],
   [
     "Can I customise my decoration theme?",
@@ -61,9 +61,11 @@ export const faq = [
   ],
   [
     "Do you provide car decoration and floral arrangements?",
-    "Yes. You can enquire about floral and ribbon styling for cars, wedding varmala and custom bouquets.",
+    "Yes. You can enquire about floral and ribbon styling for cars, wedding varmala, floral jewellery and custom bouquets.",
   ],
 ] as const;
+
+export const floralEventType = "Varmala, Floral Jewellery and Bouquets";
 
 export const services: Service[] = [
   {
@@ -166,16 +168,17 @@ export const services: Service[] = [
   },
   {
     slug: "varmala-bouquets",
-    title: "Varmala & Bouquets",
-    navLabel: "Varmala & Bouquets",
-    eventType: "Varmala and Bouquets",
-    summary: "Floral garlands and bouquets, selected for colour, texture, and occasion.",
+    title: "Varmala, Floral Jewellery & Bouquets",
+    navLabel: "Varmala & Floral Jewellery",
+    eventType: floralEventType,
+    summary: "Wedding garlands, wearable flowers and bouquets styled around your occasion.",
     introduction:
-      "Explore floral design ideas for varmala and bouquets. Each selection is an enquiry-led concept, ready to discuss and personalise.",
+      "Coordinate your wedding varmala, floral jewellery and bouquets with your outfit, ceremony and colour palette. Share your preferred flowers and styles when you enquire.",
     categories: [
       "Traditional varmala",
       "Rose garlands",
       "White floral varmala",
+      "Floral earrings, bracelets and hair accessories",
       "Orchid designs",
       "Rose bouquets",
       "Mixed bouquets",

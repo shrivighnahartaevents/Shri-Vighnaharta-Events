@@ -7,6 +7,8 @@ import groomLowering from "@/assets/varmala-groom-lowering.webp";
 import afterExchange from "@/assets/varmala-after-exchange.webp";
 import { faq, services, siteConfig, type Service } from "@/data/site-config";
 import { galleryCategories, imagery, serviceImages } from "@/data/imagery";
+import { realEventPhotos } from "@/data/real-event-photos";
+import { pinkLotusVarmalaPhoto } from "@/data/real-floral-photos";
 import { faqSchema } from "@/lib/seo";
 import { BannerAudio } from "./banner-audio";
 import { bannerStepDuration, stepThroughBanner } from "./banner-scroll";
@@ -415,12 +417,12 @@ export function Home({ reviewsEnabled }: { reviewsEnabled: boolean }) {
         <div className="wrap welcome-grid">
           <div className="welcome-pictures">
             <Photo
-              image={imagery.wedding}
+              image={realEventPhotos.whiteMandap.image}
               className="welcome-arch"
               sizes="(min-width: 850px) 45vw, 90vw"
             />
             <Photo
-              image={imagery.florals}
+              image={pinkLotusVarmalaPhoto.image}
               className="welcome-floral"
               sizes="(min-width: 850px) 16vw, 35vw"
             />

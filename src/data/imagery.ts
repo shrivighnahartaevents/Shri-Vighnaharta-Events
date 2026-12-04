@@ -15,6 +15,7 @@ import jasmineCar from "@/assets/jasmine-door-detail.webp";
 import reception from "@/assets/candlelit-floral-reception.webp";
 import awards from "@/assets/corporate-awards-stage.webp";
 import { realEventPhotos } from "./real-event-photos";
+import { jasmineRoseJewelleryPhoto, realFloralPhotos } from "./real-floral-photos";
 
 const responsive = import.meta.glob<string>("../assets/responsive/*.webp", {
   eager: true,
@@ -123,8 +124,10 @@ export const serviceImages = {
   decoration: realEventPhotos.sageEntrance.image,
   family: realEventPhotos.lotusBackdrop.image,
   car: imagery.car,
-  florals: imagery.florals,
+  florals: jasmineRoseJewelleryPhoto.image,
 };
+
+export const floralCategories = ["Varmala", "Floral Jewellery", "Bouquets"] as const;
 
 export const galleryCategories = [
   "Weddings",
@@ -132,8 +135,7 @@ export const galleryCategories = [
   "Decorations",
   "Family Events",
   "Car Decorations",
-  "Varmala",
-  "Bouquets",
+  ...floralCategories,
 ] as const;
 type GalleryCategory = (typeof galleryCategories)[number];
 
@@ -146,14 +148,7 @@ export type GalleryPhoto = {
 };
 
 export const floralDesigns: GalleryPhoto[] = [
-  {
-    id: "rose-jasmine-varmala",
-    title: "Rose & Jasmine Varmala",
-    categories: ["Varmala"],
-    image: imagery.varmala,
-    description:
-      "A traditional garland of red roses and ivory jasmine loops for the wedding ceremony.",
-  },
+  ...realFloralPhotos,
   {
     id: "orchid-rose-bouquet",
     title: "Orchid & Peach Rose Bouquet",
@@ -190,62 +185,20 @@ export const carDesigns: GalleryPhoto[] = [
 export const galleryPhotos: GalleryPhoto[] = [
   ...Object.values(realEventPhotos),
   {
-    id: "floral-mandap",
-    title: "A mandap in bloom",
-    categories: ["Weddings"],
-    image: imagery.wedding,
-    description: "A flower-framed wedding ceremony concept.",
-  },
-  {
-    id: "celebration-hall",
-    title: "A hall dressed for celebration",
-    categories: ["Decorations", "Weddings"],
-    image: imagery.transformed,
-    description: "Warm lighting and floral layers bring the venue to life.",
-  },
-  {
     id: "conference-stage",
     title: "Contemporary conference stage",
     categories: ["Corporate Events"],
     image: imagery.corporate,
     description: "A stage concept with layered lighting and a screen-led backdrop.",
   },
-  {
-    id: "family-celebration",
-    title: "A marigold family celebration",
-    categories: ["Family Events"],
-    image: imagery.family,
-    description: "Marigold garlands and a welcoming seating area for a family occasion.",
-  },
   ...carDesigns,
   ...floralDesigns,
-  {
-    id: "layered-decor",
-    title: "A flower-lined entrance",
-    categories: ["Decorations"],
-    image: imagery.decoration,
-    description: "An entrance design with layered flowers, stone arches and maroon drapery.",
-  },
   {
     id: "marigold-haldi",
     title: "A marigold Haldi",
     categories: ["Weddings", "Decorations"],
     image: imagery.haldi,
     description: "A sunny outdoor ceremony with yellow drapery, marigolds and brass accents.",
-  },
-  {
-    id: "sage-baby-shower",
-    title: "A sage and peach baby shower",
-    categories: ["Family Events"],
-    image: imagery.babyShower,
-    description: "Soft fabrics, flowers and balloons surround an ivory settee.",
-  },
-  {
-    id: "candlelit-reception",
-    title: "A candlelit floral reception",
-    categories: ["Weddings", "Decorations"],
-    image: imagery.reception,
-    description: "A floral stage with layered candlelight and crystal chandeliers.",
   },
   {
     id: "corporate-awards",

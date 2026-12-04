@@ -1,7 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Flower2 } from "lucide-react";
 import { services, siteConfig, type Service } from "@/data/site-config";
-import { carDesigns, floralDesigns, galleryPhotos, serviceImages } from "@/data/imagery";
+import {
+  carDesigns,
+  floralCategories,
+  floralDesigns,
+  galleryPhotos,
+  serviceImages,
+} from "@/data/imagery";
 import { FinalCta, JsonLd, PageHero, Photo, SectionHeading, WhatsApp } from "./primitives";
 import { EnquiryForm } from "./enquiry-form";
 import { GalleryGrid, VenueComparison } from "./visuals";
@@ -90,6 +96,10 @@ const serviceThemes: Record<Service["imageKey"], { title: string; items: [string
     title: "Choose your flowers",
     items: [
       ["Varmala", "Discuss ceremony colours, garland length and flowers that suit the look."],
+      [
+        "Floral jewellery",
+        "Discuss flower earrings, bracelets and hair accessories to coordinate with your outfit.",
+      ],
       ["Bouquets", "Choose a hand-tied arrangement for gifting, photographs or the ceremony."],
     ],
   },
@@ -211,13 +221,15 @@ export function ServiceDetail({ service }: { service: Service }) {
       <section className="section section-white">
         <div className="wrap">
           <SectionHeading
-            kicker="Design concepts"
-            title={key === "florals" ? "Varmala & bouquet collections" : "Ideas for your event"}
+            kicker={key === "florals" ? "Floral catalogue" : "Design concepts"}
+            title={
+              key === "florals" ? "Varmala, jewellery & bouquet designs" : "Ideas for your event"
+            }
           >
             Explore inspiration and share the details you’d like to bring into your own celebration.
           </SectionHeading>
           {key === "florals" ? (
-            <GalleryGrid photos={floralDesigns} filters={["Varmala", "Bouquets"]} catalogue />
+            <GalleryGrid photos={floralDesigns} filters={floralCategories} catalogue />
           ) : key === "car" ? (
             <GalleryGrid photos={carDesigns} catalogue />
           ) : (

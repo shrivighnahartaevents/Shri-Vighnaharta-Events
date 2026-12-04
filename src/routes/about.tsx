@@ -1,8 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { imagery } from "@/data/imagery";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import { realEventPhotos } from "@/data/real-event-photos";
+import { siteConfig } from "@/data/site-config";
 import { pageHead } from "@/lib/seo";
 import { Process } from "@/components/site/home";
-import { FinalCta, PageHero, Photo, SectionHeading } from "@/components/site/primitives";
+import { FinalCta, Photo, SectionHeading } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -10,7 +12,7 @@ export const Route = createFileRoute("/about")({
       "About Us",
       "Meet Shri Vighnaharta Events and explore our approach to thoughtful event design and decoration.",
       "/about",
-      imagery.wedding.src,
+      realEventPhotos.traditionalStage.image.src,
     ),
   component: About,
 });
@@ -18,31 +20,41 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero
-        title="About Us"
-        label="Our story"
-        description="Thoughtfully designed. Beautifully celebrated."
-        image={imagery.wedding}
-      />
-      <section className="section">
-        <div className="wrap welcome-grid">
-          <div className="editorial-photo">
-            <Photo image={imagery.decoration} sizes="(min-width: 850px) 45vw, 100vw" />
-          </div>
-          <div className="welcome-copy">
-            <p className="eyebrow">Our approach</p>
-            <h2>
-              It begins with <em>your story.</em>
-            </h2>
-            <p>
-              Shri Vighnaharta Events designs and styles spaces for weddings, family occasions and
-              corporate gatherings. The conversation starts with what matters to you, from the
-              traditions you want to honour to the atmosphere you want your guests to feel.
-            </p>
-            <p>
-              We bring those ideas together through flowers, lighting, backdrops and layout, with
-              room for the details that make the day yours.
-            </p>
+      <section className="section about-intro" aria-labelledby="about-title">
+        <div className="wrap">
+          <h1 id="about-title">
+            About <span>{siteConfig.name}</span>
+          </h1>
+          <div className="about-intro-layout">
+            <div className="about-intro-copy">
+              <div>
+                <p className="eyebrow">Our approach</p>
+                <h2>
+                  It begins with <em>your story.</em>
+                </h2>
+              </div>
+              <div className="about-intro-description">
+                <p>
+                  {siteConfig.name} designs and styles spaces for weddings, family occasions and
+                  corporate gatherings. The conversation starts with what matters to you, from the
+                  traditions you want to honour to the atmosphere you want your guests to feel.
+                </p>
+                <p>
+                  We bring those ideas together through flowers, lighting, backdrops and layout,
+                  with room for details like coordinated varmala, floral jewellery and bouquets.
+                </p>
+              </div>
+              <Link to="/services" className="button button-outline">
+                Explore Our Services <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="about-intro-photo">
+              <Photo
+                image={realEventPhotos.traditionalStage.image}
+                sizes="(min-width: 850px) 48vw, 100vw"
+                eager
+              />
+            </div>
           </div>
         </div>
       </section>

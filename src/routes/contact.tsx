@@ -2,13 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { PageHero, WhatsApp } from "@/components/site/primitives";
-import { eventTypes, siteConfig } from "@/data/site-config";
+import { eventTypes, floralEventType, siteConfig } from "@/data/site-config";
 import { imagery } from "@/data/imagery";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): { event?: string | undefined } => {
     const event = search["event"];
+    if (event === "Varmala and Bouquets") return { event: floralEventType };
     return typeof event === "string" && eventTypes.includes(event) ? { event } : {};
   },
   head: () =>

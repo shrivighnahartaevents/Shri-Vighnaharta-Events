@@ -43,7 +43,7 @@ export function GalleryGrid({
   photos = galleryPhotos,
   filters = [],
   catalogue = false,
-  limit = 6,
+  limit,
 }: {
   photos?: GalleryPhoto[];
   filters?: readonly string[];
@@ -51,7 +51,6 @@ export function GalleryGrid({
   limit?: number;
 }) {
   const [filter, setFilter] = useState("All");
-  const [visible, setVisible] = useState(limit);
   const [selection, setSelection] = useState<number | null>(null);
   const [didFilter, setDidFilter] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -81,7 +80,6 @@ export function GalleryGrid({
               onClick={() => {
                 setDidFilter(true);
                 setFilter(category);
-                setVisible(limit);
               }}
               data-track="gallery_filter"
             >
@@ -92,9 +90,10 @@ export function GalleryGrid({
       )}
       <LazyMotion features={domAnimation} strict>
         <div className={catalogue ? "catalogue-grid" : "masonry"} key={filter}>
-          {filtered.slice(0, visible).map((photo, index) => (
+          {filtered.slice(0, limit).map((photo, index) => (
             <m.figure
               className="gallery-card"
+              data-photo-id={photo.id}
               key={photo.id}
               initial={didFilter && !reducedMotion ? { opacity: 0, y: 8 } : false}
               animate={{ opacity: 1, y: 0 }}
@@ -148,15 +147,6 @@ export function GalleryGrid({
           ))}
         </div>
       </LazyMotion>
-      {visible < filtered.length && (
-        <button
-          className="button button-outline load-more"
-          type="button"
-          onClick={() => setVisible((count) => count + limit)}
-        >
-          Load More
-        </button>
-      )}
       <Dialog
         open={Boolean(current)}
         onOpenChange={(open) => {

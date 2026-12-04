@@ -1204,6 +1204,57 @@ summary::-webkit-details-marker {
   font-style: normal;
 }
 
+.about-intro {
+  padding-block-start: calc(var(--header-height) + var(--section-padding));
+}
+.about-intro h1 {
+  margin-bottom: clamp(1.6rem, 3.75vw, 3.5rem);
+  font-size: clamp(2.85rem, 6.4vw, 6rem);
+  text-wrap: balance;
+}
+.about-intro h1 span,
+.about-intro h2 em {
+  color: var(--rose);
+}
+.about-intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+.about-intro-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.about-intro-copy h2 {
+  margin-top: 0.6rem;
+  font-size: clamp(2.3rem, 4.1vw, 4rem);
+}
+.about-intro-description {
+  align-self: stretch;
+  color: var(--muted-ink);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  text-align: justify;
+  hyphens: auto;
+}
+.about-intro-description p + p {
+  margin-top: 1rem;
+}
+.about-intro-photo {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 0.75rem 3rem 0.75rem 0.75rem;
+}
+.about-intro-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .page-hero {
   padding-block: calc(var(--header-height) + clamp(2.75rem, 6vw, 5.75rem)) var(--section-padding);
   position: relative;
@@ -1367,6 +1418,9 @@ summary::-webkit-details-marker {
   object-fit: cover;
   transition: transform 0.55s;
 }
+.gallery-card[data-photo-id="blue-centre-jasmine-jewellery"] .gallery-image img {
+  object-position: center 70%;
+}
 .masonry .gallery-card:nth-child(3n + 2) img {
   aspect-ratio: 0.95;
 }
@@ -1394,11 +1448,6 @@ summary::-webkit-details-marker {
 .catalogue-grid figcaption {
   padding: 0.9rem;
   background: var(--ivory);
-}
-.load-more {
-  margin: 1rem auto 0;
-  display: flex;
-  width: max-content;
 }
 .lightbox {
   width: min(94vw, 1100px);
@@ -1817,6 +1866,7 @@ summary::-webkit-details-marker {
     min-height: 375px;
   }
   .welcome-grid,
+  .about-intro-layout,
   .services-grid,
   .service-block,
   .service-intro,
@@ -1826,6 +1876,9 @@ summary::-webkit-details-marker {
   .theme-grid.two,
   .contact-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .about-intro-photo {
+    aspect-ratio: 4 / 3;
   }
   .service-block:nth-child(even) .editorial-photo {
     order: initial;
