@@ -14,6 +14,7 @@ import ribbonCar from "@/assets/ribbon-bonnet.webp";
 import jasmineCar from "@/assets/jasmine-door-detail.webp";
 import reception from "@/assets/candlelit-floral-reception.webp";
 import awards from "@/assets/corporate-awards-stage.webp";
+import { realEventPhotos } from "./real-event-photos";
 
 const responsive = import.meta.glob<string>("../assets/responsive/*.webp", {
   eager: true,
@@ -116,6 +117,15 @@ export const imagery = {
   ),
 };
 
+export const serviceImages = {
+  wedding: realEventPhotos.traditionalStage.image,
+  corporate: imagery.corporate,
+  decoration: realEventPhotos.sageEntrance.image,
+  family: realEventPhotos.lotusBackdrop.image,
+  car: imagery.car,
+  florals: imagery.florals,
+};
+
 export const galleryCategories = [
   "Weddings",
   "Corporate Events",
@@ -178,6 +188,7 @@ export const carDesigns: GalleryPhoto[] = [
 ];
 
 export const galleryPhotos: GalleryPhoto[] = [
+  ...Object.values(realEventPhotos),
   {
     id: "floral-mandap",
     title: "A mandap in bloom",

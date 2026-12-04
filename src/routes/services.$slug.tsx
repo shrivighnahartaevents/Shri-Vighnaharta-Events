@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ServiceDetail } from "@/components/site/services";
 import { services } from "@/data/site-config";
-import { imagery } from "@/data/imagery";
+import { serviceImages } from "@/data/imagery";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -17,7 +17,7 @@ export const Route = createFileRoute("/services/$slug")({
           service.title,
           service.summary,
           `/services/${service.slug}`,
-          imagery[service.imageKey].src,
+          serviceImages[service.imageKey].src,
         )
       : {};
   },

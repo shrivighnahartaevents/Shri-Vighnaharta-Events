@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Flower2 } from "lucide-react";
 import { services, siteConfig, type Service } from "@/data/site-config";
-import { carDesigns, floralDesigns, galleryPhotos, imagery } from "@/data/imagery";
+import { carDesigns, floralDesigns, galleryPhotos, serviceImages } from "@/data/imagery";
 import { FinalCta, JsonLd, PageHero, Photo, SectionHeading, WhatsApp } from "./primitives";
 import { EnquiryForm } from "./enquiry-form";
 import { GalleryGrid, VenueComparison } from "./visuals";
@@ -117,7 +117,7 @@ export function ServicesOverview() {
           {services.map((service) => (
             <article className="service-block" key={service.slug}>
               <div className="editorial-photo">
-                <Photo image={imagery[service.imageKey]} sizes="(min-width: 850px) 50vw, 100vw" />
+                <Photo image={serviceImages[service.imageKey]} sizes="(min-width: 850px) 50vw, 100vw" />
               </div>
               <div>
                 <h2>{service.title}</h2>
@@ -158,7 +158,7 @@ export function ServiceDetail({ service }: { service: Service }) {
       <PageHero
         title={service.title}
         description={service.summary}
-        image={imagery[key]}
+        image={serviceImages[key]}
         parent={{ title: "Services", path: "/services" }}
       />
       <section className="section">

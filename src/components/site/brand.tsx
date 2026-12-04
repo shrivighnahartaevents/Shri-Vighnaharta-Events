@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import logo from "@/assets/logo main.png";
 import { siteConfig } from "@/data/site-config";
 
 export function Flourish({ className }: { className?: string }) {
@@ -20,10 +21,7 @@ export function Flourish({ className }: { className?: string }) {
 export function Brand() {
   return (
     <Link to="/" className="brand" aria-label={siteConfig.name}>
-      <Flourish />
-      <span>
-        {siteConfig.name.replace(/ Events$/, "")} <small>EVENTS</small>
-      </span>
+      <img className="brand-logo" src={logo} alt="" width={108} height={72} />
     </Link>
   );
 }

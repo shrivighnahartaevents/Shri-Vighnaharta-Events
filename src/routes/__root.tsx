@@ -12,6 +12,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import logo from "@/assets/logo main.png";
 import { SiteShell } from "@/components/site/shell";
 import { SiteAnalytics } from "@/components/site/analytics";
 import { JsonLd } from "@/components/site/primitives";
@@ -85,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/icons/icon-192.png", type: "image/png" },
+      { rel: "icon", href: logo, type: "image/png" },
       { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],

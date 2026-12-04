@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, CalendarDays, Flower2, HeartHandshake, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { useEffect, useRef, type CSSProperties } from "react";
 import brideExchange from "@/assets/varmala-bride-exchange.webp";
 import groomExchange from "@/assets/varmala-groom-exchange.webp";
 import groomLowering from "@/assets/varmala-groom-lowering.webp";
 import afterExchange from "@/assets/varmala-after-exchange.webp";
 import { faq, services, siteConfig, type Service } from "@/data/site-config";
-import { galleryCategories, imagery } from "@/data/imagery";
+import { galleryCategories, imagery, serviceImages } from "@/data/imagery";
 import { faqSchema } from "@/lib/seo";
 import { BannerAudio } from "./banner-audio";
 import { bannerStepDuration, stepThroughBanner } from "./banner-scroll";
@@ -303,7 +303,7 @@ export function ServiceCard({ service }: { service: Service }) {
         aria-label={`Explore ${service.title}`}
       >
         <Photo
-          image={imagery[service.imageKey]}
+          image={serviceImages[service.imageKey]}
           sizes="(min-width: 960px) 33vw, (min-width: 620px) 50vw, 100vw"
         />
       </Link>
@@ -315,12 +315,15 @@ export function ServiceCard({ service }: { service: Service }) {
         </h3>
         <p>{service.summary}</p>
         <div className="button-row">
-          <Link to="/services/$slug" params={{ slug: service.slug }} className="text-link">
+          <Link
+            to="/services/$slug"
+            params={{ slug: service.slug }}
+            className="button button-primary"
+          >
             Explore Service
+            <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <WhatsApp subject={service.title} className="text-link">
-            Enquire Now
-          </WhatsApp>
+          <WhatsApp subject={service.title}>Enquire Now</WhatsApp>
         </div>
       </div>
     </article>
@@ -331,36 +334,39 @@ export const steps = [
   {
     title: "Understand your vision",
     copy: "Tell us about the occasion, venue and feeling you want to create.",
-    icon: HeartHandshake,
   },
   {
     title: "Design your celebration",
     copy: "Discuss the palette, flowers, lighting and layout for your space.",
-    icon: Flower2,
   },
   {
     title: "Prepare every detail",
     copy: "Align on the setup and the practical details for the day.",
-    icon: CalendarDays,
   },
   {
     title: "Bring it all together",
     copy: "See the space take shape and get ready to welcome your guests.",
-    icon: Sparkles,
   },
 ];
 
 export function Process() {
   return (
     <section className="section section-rose">
-      <div className="wrap">
+      <div className="wrap process-layout">
         <SectionHeading kicker="The process" title="How we create your celebration" />
-        <ol className="process-grid">
-          {steps.map(({ title, copy, icon: Icon }) => (
+        <div className="process-photo">
+          <Photo image={imagery.reception} sizes="(min-width: 850px) 36vw, 100vw" />
+        </div>
+        <ol className="process-timeline" role="list">
+          {steps.map(({ title, copy }, index) => (
             <li key={title}>
-              <Icon aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{copy}</p>
+              <span className="process-marker" aria-hidden="true">
+                {index + 1}
+              </span>
+              <div>
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -387,7 +393,10 @@ function Occasions() {
               key={service.slug}
               className="occasion"
             >
-              <Photo image={imagery[service.imageKey]} sizes="(min-width: 850px) 33vw, 100vw" />
+              <Photo
+                image={serviceImages[service.imageKey]}
+                sizes="(min-width: 850px) 33vw, 100vw"
+              />
               <span>{service.title}</span>
             </Link>
           ))}
@@ -460,8 +469,8 @@ export function Home({ reviewsEnabled }: { reviewsEnabled: boolean }) {
       <Occasions />
       <section className="section section-white">
         <div className="wrap">
-          <SectionHeading kicker="Design inspiration" title="Our event gallery">
-            Explore visual concepts for your own celebration.
+          <SectionHeading title="Our event gallery">
+            Browse photos from our event setups and find ideas for your celebration.
           </SectionHeading>
           <GalleryGrid filters={galleryCategories} limit={3} />
           <div className="center">
